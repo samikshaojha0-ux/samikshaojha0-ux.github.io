@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samiksha Ojha | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#fff7fa; --card:#fff; --ink:#3a1f2d; --soft:#7a5566; --accent:#c2185b; --line:#f6cfde; color-scheme:light; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--bg); color:var(--ink); font:400 1rem/1.6 Poppins, system-ui, sans-serif; }
+main { max-width:46rem; margin:0 auto; padding:3rem 1.25rem; }
+h1 { font:600 clamp(2.2rem,8vw,3.4rem)/1.1 Poppins, system-ui, sans-serif; }
+h2 { font:600 1.5rem Poppins, system-ui, sans-serif; margin:3rem 0 1rem; }
+a { color:var(--accent); }
+.links { display:flex; flex-wrap:wrap; gap:1.25rem; margin-top:1rem; }
+.funnel { margin-top:1rem; }
+.step { display:grid; grid-template-columns:8rem 1fr; gap:.75rem; align-items:center; margin-bottom:.4rem; }
+.bar { background:var(--accent); height:1.4rem; border-radius:3px; min-width:4px; }
+button { font:inherit; padding:.35rem .9rem; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:2rem; cursor:pointer; }
+button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+.filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+.project { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1.25rem; margin-bottom:1rem; }
+.meta { color:var(--soft); font-size:.9rem; }
+header { background:linear-gradient(135deg,#ad1457,#d81b60); color:#fff; padding:2rem; border-radius:16px; }
+header a { color:#fff; border:1px solid #ffffff88; border-radius:2rem; padding:.3rem 1rem; text-decoration:none; }
+header a:hover, header a:focus-visible { background:#fff; color:#ad1457; }
+main { max-width:56rem; }
+#projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:1rem; }
+.project { display:flex; flex-direction:column; gap:.6rem; margin:0; border-top:4px solid var(--accent); transition:transform .2s; }
+.project:hover { transform:translateY(-4px); }
+.project a { margin-top:auto; }
+@media (prefers-reduced-motion: reduce) { .project { transition:none; } }
+html { scroll-behavior:smooth; }
+header { position:relative; overflow:hidden; padding:3rem 2rem; background:linear-gradient(120deg,#880e4f,#c2185b 55%,#e0407b); box-shadow:0 12px 30px #c2185b33; }
+.stats { display:flex; flex-wrap:wrap; gap:2rem; margin-top:1.75rem; }
+.stats b { display:block; font:600 2rem Poppins, system-ui, sans-serif; }
+.bar { background:linear-gradient(90deg,#c2185b,#f48fb1); }
+.search { width:100%; font:inherit; padding:.6rem 1rem; margin-bottom:.75rem; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+button[aria-pressed="true"] { background:#c2185b; border-color:#c2185b; color:#fff; }
+.project:hover { box-shadow:0 10px 24px #c2185b22; }
+.tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+.tags span { font-size:.8rem; border:1px solid var(--line); border-radius:2rem; padding:0 .6rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+  <h1>Samiksha Ojha</h1>
+  <p>Computer Science (Data Science) graduate who likes working with real data and figuring out what it says.</p>
+  <nav class="links">
+    <a href="mailto:samikshaojha0@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/samiksha-ojha">LinkedIn</a>
+    <a href="https://github.com/samikshaojha0-ux">GitHub</a>
+  </nav>
+    <div class="stats">
+      <div><b id="count">0</b>projects</div>
+      <div><b>99K+</b>orders analysed</div>
+      <div><b>1</b>published paper</div>
+    </div>
+  </header>
+
+  <h2>Where shoppers drop off</h2>
+  <p class="meta">Approximate funnel from my GA4 study of the Google Merchandise Store.</p>
+  <div class="funnel">
+    <div class="step"><span>Viewed 100%</span><div class="bar" style="width:100%"></div></div>
+    <div class="step"><span>Cart 20%</span><div class="bar" style="width:20%"></div></div>
+    <div class="step"><span>Checkout 7%</span><div class="bar" style="width:7%"></div></div>
+  </div>
+
+  <h2>Projects</h2>
+  <input class="search" id="search" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools">
+  <div class="filters" id="filters"></div>
+  <div id="projects" aria-live="polite">Loading projects…</div>
+
+  <h2>Research</h2>
+  <p>Co-author, “Eco-Verse: An AI-Driven Dual-Logistics Platform for Circular Economy and Sustainable Grocery Consumption”, IJIRMF, October 2026.</p>
+
+  <h2>Skills</h2>
+  <p>Python, SQL, Power BI, Excel, MySQL, PostgreSQL, BigQuery, GA4, dbt</p>
+</main>
+
+<script>
+const USER = "samikshaojha0-ux";
+
+const A = "Analytics", M = "Machine Learning", E = "Engineering", P = "Apps & Testing";
+const item = (type, title, repo, text, tools) => ({ type, title, repo, text, tools });
+
+const projects = [
+  item(P, "Eco-Verse", "Ecogrocer-app", "Team project for grocery delivery and organic waste collection. First place in the department competition.", ["Java", "Python", "Firebase"]),
+  item(A, "E-Commerce BI Platform", "End-to-End-E-Commerce-BI-Analytics-Platform", "Analysed 99K+ Olist orders: 8.11% late deliveries and 3.12% repeat customers.", ["Python", "SQL", "PostgreSQL", "dbt", "Power BI"]),
+  item(A, "Product Analytics (GA4)", "Product-Analytics-User-Behaviour-GA4-", "Purchase funnel analysis and device comparison with chi-square tests.", ["BigQuery", "SQL", "Python", "Power BI"]),
+  item(M, "Customer Churn Prediction", "customer-churn-prediction", "7,000+ telecom customers. Month-to-month churn is 42.7% against 2.8% on two-year contracts. Model accuracy 79%.", ["Python", "Scikit-learn", "Streamlit", "Power BI"]),
+  item(E, "ETL Pipeline & Data Quality", "ETL-Pipeline-Data-Quality-Monitoring", "Validates, transforms and loads e-commerce data into PostgreSQL, with a live dashboard.", ["Python", "PostgreSQL", "Docker", "Airflow", "Streamlit"]),
+  item(M, "Loan Default Prediction", "Loan-Default-Prediction-", "Compared 8 models on 614 loan applications. AdaBoost reached 87.8% accuracy.", ["Python", "Scikit-learn"]),
+  item(M, "Term Deposit Prediction", "bank-term-deposit-prediction", "Logistic regression on 41,188 bank records to study what drives subscription.", ["Python", "Scikit-learn"]),
+  item(A, "Bank Marketing EDA", "bank-marketing-analysis", "Explored campaign data, class imbalance and correlations.", ["Python", "Pandas", "Seaborn"]),
+  item(P, "E-Commerce Test Automation", "ecommerce-test-automation", "Browser tests for an online shop using the Page Object Model.", ["Python", "Selenium"]),
+  item(P, "Smart Parking (IoT)", "Smart-Parking-using-IOT-", "Android app showing live parking slots from IR sensors, with online payment.", ["Java", "Firebase", "Razorpay", "IoT"]),
+  item(P, "EzSolver", "", "Freelancing platform. Top 25 teams in the SIH 2024 college screening round.", [])
+];
+
+const getUpdated = async (repo) => {
+  if (!repo) return null;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${USER}/${repo}`);
+    if (!response.ok) return null;
+    const data = await response.json();
+    return new Date(data.pushed_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  } catch (error) {
+    return null; // offline or blocked: show the project without a date
+  }
+};
+
+// small helper to create an element safely
+const make = (tag, text, className = "") => {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  return element;
+};
+
+const tags = (tools) => {
+  const box = make("div", "", "tags");
+  box.append(...tools.map((tool) => make("span", tool)));
+  return box;
+};
+
+const render = (list) => {
+  const box = document.getElementById("projects");
+  box.replaceChildren(...list.map((project) => {
+    const card = make("article", "", "project");
+    const link = make("a", "View code on GitHub");
+    link.href = `https://github.com/${USER}/${project.repo}`;
+    const updated = project.updated ? ` | Updated ${project.updated}` : "";
+    card.append(
+      make("h3", project.title),
+      make("p", project.text),
+      tags(project.tools),
+      make("p", project.type + updated, "meta")
+    );
+    if (project.repo) card.append(link);
+    return card;
+  }));
+};
+
+let selected = "All";
+
+const update = () => {
+  const word = document.getElementById("search").value.toLowerCase();
+  const list = projects.filter((p) =>
+    (selected === "All" || p.type === selected) &&
+    `${p.title} ${p.text} ${p.tools.join(" ")}`.toLowerCase().includes(word));
+  render(list);
+  if (!list.length) document.getElementById("projects").textContent = "No match. Try another word or pick All.";
+};
+
+const setupFilters = () => {
+  const bar = document.getElementById("filters");
+  ["All", A, M, E, P].forEach((type) => {
+    const button = make("button", type);
+    button.setAttribute("aria-pressed", type === "All");
+    button.addEventListener("click", () => {
+      selected = type;
+      bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === button));
+      update();
+    });
+    bar.append(button);
+  });
+  document.getElementById("search").addEventListener("input", update);
+};
+
+const init = async () => {
+  document.getElementById("count").textContent = projects.length;
+  setupFilters();
+  update();
+  const dates = await Promise.all(projects.map((p) => getUpdated(p.repo)));
+  projects.forEach((p, i) => (p.updated = dates[i]));
+  update();
+};
+
+init();
+</script>
+</body>
+</html>
